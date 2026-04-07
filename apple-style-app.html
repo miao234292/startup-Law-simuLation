@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创业之路，法律相伴</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #fafafa 0%, #f5f5f7 100%);
+      min-height: 100vh;
+    }
+    
+    /* 苹果风格动画 */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .animate-fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-fade-in { animation: fadeIn 0.4s ease-out both; }
+    .animate-scale-in { animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-slide-in-right { animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+    .animate-spin-slow { animation: spin-slow 3s linear infinite; }
+    
+    /* 延迟类 */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    
+    /* 苹果风格毛玻璃效果 */
+    .glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+    
+    .glass-dark {
+      background: rgba(30, 30, 30, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+    
+    /* 渐变文字 */
+    .gradient-text {
+      background: linear-gradient(135deg, #10B981 0%, #3B82F6 50%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* 柔和阴影 */
+    .shadow-soft {
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 8px -1px rgba(0, 0, 0, 0.04);
+    }
+    
+    .shadow-soft-hover:hover {
+      box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+    }
+    
+    /* 按钮渐变 */
+    .btn-gradient {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    }
+    
+    .btn-gradient-blue {
+      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    }
+    
+    /* 卡片悬停效果 */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+    
+    /* 隐藏滚动条但保持功能 */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+    
+    // ==================== 数据配置 ====================
+    const scenarios = [
+      {
+        id: 'deepBlue',
+        name: '深蓝之眼智能科技有限公司',
+        shortName: '深蓝之眼',
+        icon: '🤖',
+        tags: ['高技术', '高风险', '高投入'],
+        bgGradient: 'from-blue-500 via-indigo-500 to-purple-600',
+        description: '农场自动化系统研发项目，需要投入200万研发资金，团队3人。研发成功将 revolutionize 农业，但失败风险极高。',
+        teamSize: '3人核心团队',
+        investment: '200万研发资金',
+        riskLevel: 'high'
+      },
+      {
+        id: 'artisan',
+        name: '匠心联合设计工作室',
+        shortName: '匠心联合',
+        icon: '🎨',
+        tags: ['重声誉', '轻资产'],
+        bgGradient: 'from-amber-400 via-orange-400 to-rose-500',
+        description: '高端设计工作室，由5位资深设计师联合创立。依靠专业声誉获取客户，几乎没有固定资产投入。',
+        teamSize: '5位合伙人',
+        investment: '轻资产运营',
+        riskLevel: 'medium'
+      },
+      {
+        id: 'bakery',
+        name: '转角遇见烘焙坊',
+        shortName: '转角遇见',
+        icon: '🥐',
+        tags: ['小规模', '低风险', '自经营'],
+        bgGradient: 'from-rose-400 via-pink-400 to-rose-500',
+        description: '社区面包坊，夫妻店经营模式。主要服务周边居民，投入小、风险低、现金流稳定。',
+        teamSize: '夫妻2人',
+        investment: '15万启动资金',
+        riskLevel: 'low'
+      }
+    ];
+
+    const entityOptions = [
+      { id: 'individual', name: '个体工商户', icon: '🏪', description: '个人或家庭经营，承担无限责任', features: ['注册简单快捷', '税负较低（定额税）', '承担无限责任', '适合小规模经营'] },
+      { id: 'soleProprietorship', name: '个人独资企业', icon: '👤', description: '个人出资经营，财产归个人所有', features: ['设立程序简单', '经营灵活自主', '承担无限责任', '难以融资扩张'] },
+      { id: 'partnership', name: '合伙企业', icon: '👥', description: '合伙人共同出资、共同经营', features: ['税收穿透（避免双重征税）', '合伙人共同决策', '承担无限连带责任', '适合专业服务机构'] },
+      { id: 'llc', name: '有限责任公司', icon: '🏢', description: '股东以出资额为限承担责任', features: ['有限责任保护', '管理结构灵活', '适合中小企业', '设立程序适中'] },
+      { id: 'corporation', name: '股份有限公司', icon: '🏛️', description: '资本划分为等额股份', features: ['股权融资便利', '股份转让自由', '设立门槛高', '监管要求严格'] }
+    ];
+
+    const feedbackMap = {
+      deepBlue: {
+        llc: { title: '风险防火墙', type: 'optimal', emoji: '🛡️', attributeChange: [{ label: '资产安全', value: 95, color: 'green' }, { label: '管理成本', value: -20, color: 'red' }, { label: '融资能力', value: 60, color: 'green' }], explanation: '研发失败不至于让你倾家荡产，有限责任保护了你的个人资产。即使200万亏空，你也只需承担出资额内的责任。' },
+        corporation: { title: '大炮打蚊子', type: 'suboptimal', emoji: '🔫', attributeChange: [{ label: '资产安全', value: 90, color: 'green' }, { label: '管理成本', value: -60, color: 'red' }, { label: '运营效率', value: -40, color: 'red' }], explanation: '程序太复杂，对于3个人的团队，繁琐的财务审计和信息披露要求会吃掉所有利润。' },
+        individual: { title: '负债累累', type: 'wrong', emoji: '💸', attributeChange: [{ label: '个人资产', value: -100, color: 'red' }, { label: '心理压力', value: -80, color: 'red' }, { label: '家庭风险', value: -90, color: 'red' }], explanation: '一旦200万亏空，你将承担无限责任！不仅公司资产，你的房子、车子、存款都可能被债权人追索。' },
+        soleProprietorship: { title: '负债累累', type: 'wrong', emoji: '💸', attributeChange: [{ label: '个人资产', value: -100, color: 'red' }, { label: '心理压力', value: -80, color: 'red' }, { label: '家庭风险', value: -90, color: 'red' }], explanation: '一旦200万亏空，你将承担无限责任！不仅公司资产，你的房子、车子、存款都可能被债权人追索。' },
+        partnership: { title: '连带责任陷阱', type: 'wrong', emoji: '⚠️', attributeChange: [{ label: '合伙人信任', value: -50, color: 'red' }, { label: '个人资产', value: -80, color: 'red' }, { label: '决策效率', value: 20, color: 'green' }], explanation: '合伙企业的无限连带责任意味着，如果其他合伙人无力偿还，你要为整个200万债务负责！' }
+      },
+      artisan: {
+        partnership: { title: '信用联盟', type: 'optimal', emoji: '🤝', attributeChange: [{ label: '客户信任', value: 90, color: 'green' }, { label: '税收优惠', value: 70, color: 'green' }, { label: '决策效率', value: 60, color: 'green' }], explanation: '靠人脉和声誉吃饭，合伙制最能体现专业度。税收穿透特性还能避免双重征税，让设计师们获得更多收益。' },
+        llc: { title: '安全但平庸', type: 'suboptimal', emoji: '😐', attributeChange: [{ label: '资产安全', value: 70, color: 'green' }, { label: '客户信任', value: 30, color: 'yellow' }, { label: '税收成本', value: -30, color: 'red' }], explanation: '虽然安全，但有限责任公司无法体现设计师们的专业联合形象，且存在双重征税问题。' },
+        corporation: { title: '程序死胡同', type: 'wrong', emoji: '🚧', attributeChange: [{ label: '设立成本', value: -80, color: 'red' }, { label: '合规负担', value: -90, color: 'red' }, { label: '运营灵活性', value: -60, color: 'red' }], explanation: '设立门槛高，你们5个设计师搞不定繁重的财务公示。复杂的治理结构会扼杀创意工作室的灵活性。' },
+        individual: { title: '独木难支', type: 'wrong', emoji: '😰', attributeChange: [{ label: '业务承接', value: -60, color: 'red' }, { label: '客户信任', value: -40, color: 'red' }, { label: '发展瓶颈', value: -70, color: 'red' }], explanation: '个体工商户的声誉有限，难以承接大型设计项目。5位设计师联合的优势完全无法发挥。' },
+        soleProprietorship: { title: '独木难支', type: 'wrong', emoji: '😰', attributeChange: [{ label: '业务承接', value: -60, color: 'red' }, { label: '客户信任', value: -40, color: 'red' }, { label: '发展瓶颈', value: -70, color: 'red' }], explanation: '个人独资企业无法体现团队协作优势，5位设计师联合的品牌效应将大打折扣。' }
+      },
+      bakery: {
+        individual: { title: '社区之光', type: 'optimal', emoji: '✨', attributeChange: [{ label: '注册速度', value: 95, color: 'green' }, { label: '税负成本', value: 80, color: 'green' }, { label: '经营灵活', value: 90, color: 'green' }], explanation: '注册最快，交税定额，非常适合夫妻店。你可以专注于烘焙，而不是繁琐的公司治理。' },
+        llc: { title: '稳扎稳打', type: 'suboptimal', emoji: '🏢', attributeChange: [{ label: '资产安全', value: 60, color: 'green' }, { label: '管理成本', value: -40, color: 'red' }, { label: '合规负担', value: -30, color: 'red' }], explanation: '虽然安全，但每年为了记账和审计要额外花不少冤枉钱。对于小面包坊来说，有限责任的优势不明显。' },
+        soleProprietorship: { title: '尚可接受', type: 'suboptimal', emoji: '👌', attributeChange: [{ label: '设立便利', value: 70, color: 'green' }, { label: '无限责任', value: -30, color: 'red' }, { label: '发展空间', value: -20, color: 'red' }], explanation: '与个体户类似，但无限责任意味着如果面包吃坏肚子引发赔偿，你的个人财产也面临风险。' },
+        partnership: { title: '过度设计', type: 'wrong', emoji: '📐', attributeChange: [{ label: '管理复杂', value: -50, color: 'red' }, { label: '决策效率', value: -40, color: 'red' }, { label: '连带责任', value: -30, color: 'red' }], explanation: '夫妻店不需要复杂的合伙协议。合伙企业的无限连带责任反而增加了不必要的风险。' },
+        corporation: { title: '杀鸡用牛刀', type: 'wrong', emoji: '🔨', attributeChange: [{ label: '设立成本', value: -90, color: 'red' }, { label: '合规负担', value: -95, color: 'red' }, { label: '运营效率', value: -70, color: 'red' }], explanation: '股份有限公司的设立门槛和运营成本对于一个小面包坊来说是毁灭性的。你会被繁琐的程序压垮。' }
+      }
+    };
+
+    // ==================== 组件 ====================
+    
+    // 首页/欢迎页面
+    const HomePage = ({ onStart, onStepSelect }) => {
+      const steps = [
+        { 
+          id: 1, 
+          title: '选主体', 
+          subtitle: '决定法律身份',
+          description: '选择最适合的市场主体类型，为创业之路奠定法律基础',
+          icon: '🏢',
+          color: 'from-emerald-400 to-teal-500',
+          bgColor: 'bg-emerald-50'
+        },
+        { 
+          id: 2, 
+          title: '定章程', 
+          subtitle: '防范内部风险',
+          description: '制定完善的公司章程，明确各方权利义务，防范潜在纠纷',
+          icon: '📋',
+          color: 'from-blue-400 to-indigo-500',
+          bgColor: 'bg-blue-50'
+        },
+        { 
+          id: 3, 
+          title: '查信用', 
+          subtitle: '识别外部坑点',
+          description: '查询企业信用信息，了解合作伙伴背景，规避交易风险',
+          icon: '🔍',
+          color: 'from-violet-400 to-purple-500',
+          bgColor: 'bg-violet-50'
+        }
+      ];
+
+      return (
+        <div className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
+          {/* 背景装饰 */}
+          <div className="fixed inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+            <div className="absolute top-40 right-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float delay-200"></div>
+            <div className="absolute bottom-20 left-1/3 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float delay-400"></div>
+          </div>
+
+          {/* 主内容 */}
+          <div className="relative z-10 max-w-5xl w-full">
+            {/* 标题区 */}
+            <div className="text-center mb-16">
+              <div className="animate-fade-in-up">
+                <span className="inline-block px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm text-sm font-medium text-slate-600 mb-6 shadow-soft">
+                  🎓 高中政治 · 法律与生活
+                </span>
+              </div>
+              
+              <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in-up delay-100 tracking-tight drop-shadow-sm">
+                <span className="bg-gradient-to-r from-cyan-600 to-blue-500 bg-clip-text text-transparent">创业之路，法律相伴</span>
+              </h1>
+              
+              <p className="text-xl text-slate-400 font-light animate-fade-in-up delay-200 tracking-wide">
+                沉浸式模拟企业设立与风控全流程
+              </p>
+            </div>
+
+            {/* 三个关卡卡片 */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              {steps.map((step, index) => (
+                <div
+                  key={step.id}
+                  onClick={() => onStepSelect(step.id)}
+                  className={`group relative overflow-hidden rounded-3xl ${step.bgColor} border border-white/50 shadow-soft card-hover cursor-pointer animate-fade-in-up`}
+                  style={{ animationDelay: `${0.3 + index * 0.1}s` }}
+                >
+                  {/* 渐变背景 */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}></div>
+                  
+                  <div className="relative p-8">
+                    {/* 图标 */}
+                    <div className="w-16 h-16 rounded-2xl bg-white shadow-soft flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                      {step.icon}
+                    </div>
+                    
+                    {/* 内容 */}
+                    <h3 className="text-2xl font-bold text-slate-800 mb-2">{step.title}</h3>
+                    <p className="text-sm font-medium text-slate-500 mb-3">{step.subtitle}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
+                    
+                    {/* 箭头指示 */}
+                    <div className="mt-6 flex items-center text-sm font-medium text-slate-400 group-hover:text-slate-600 transition-colors">
+                      <span>进入关卡</span>
+                      <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 开始按钮 */}
+            <div className="text-center animate-fade-in-up delay-600">
+              <button
+                onClick={onStart}
+                className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full btn-gradient text-white font-semibold text-lg shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 transform hover:scale-105 transition-all duration-300"
+              >
+                <span>开始探险</span>
+                <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              
+              <p className="mt-4 text-sm text-slate-400">
+                预计学习时间：15-20 分钟
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // 顶部导航栏
+    const TopNav = ({ currentStep, onHome, progress }) => (
+      <div className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <button 
+            onClick={onHome}
+            className="flex items-center gap-2 text-slate-700 hover:text-slate-900 transition-colors"
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white font-bold text-lg">
+              创
+            </div>
+            <span className="font-semibold hidden sm:block">创业之路</span>
+          </button>
+          
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 bg-white/50 rounded-full px-4 py-2">
+              <span className="text-sm font-medium text-slate-600">步骤 {currentStep}/3</span>
+              <div className="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-500"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+
+    // 知识锦囊弹窗
+    const KnowledgePopover = ({ entity, isVisible, onClose }) => {
+      if (!isVisible || !entity) return null;
+      
+      return (
+        <div className="absolute left-full top-0 ml-4 w-80 glass rounded-2xl shadow-2xl p-5 z-50 animate-scale-in">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">💡</span>
+              <span className="font-bold text-slate-800">知识锦囊</span>
+            </div>
+            <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          
+          <h4 className="font-bold text-slate-800 mb-2">{entity.name}</h4>
+          <p className="text-sm text-slate-600 mb-4">{entity.description}</p>
+          
+          <ul className="space-y-2">
+            {entity.features.map((feature, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                <span className="text-emerald-500 mt-0.5">✓</span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          
+          <div className="absolute left-0 top-6 -ml-2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-white/72" />
+        </div>
+      );
+    };
+
+    // 确认弹窗
+    const ConfirmModal = ({ scenario, entity, onConfirm, onCancel }) => {
+      if (!scenario || !entity) return null;
+      const entityInfo = entityOptions.find(e => e.id === entity);
+      
+      return (
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full mx-4 animate-scale-in overflow-hidden">
+            <div className="p-8 text-center bg-gradient-to-br from-slate-800 to-slate-900">
+              <div className="text-6xl mb-4 animate-float">🤔</div>
+              <h3 className="text-2xl font-bold text-white">确认选择</h3>
+              <p className="text-slate-400 text-sm mt-2">{scenario.name} × {entityInfo?.name}</p>
+            </div>
+            
+            <div className="p-8">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 mb-6">
+                <p className="text-sm text-slate-600 text-center leading-relaxed">
+                  你选择了 <span className="font-bold text-slate-800">{entityInfo?.name}</span> 作为你的市场主体类型。
+                </p>
+                <p className="text-xs text-slate-400 text-center mt-2">
+                  点击确认后将进行法律风险扫描
+                </p>
+              </div>
+
+              <div className="flex gap-3">
+                <button 
+                  onClick={onCancel}
+                  className="flex-1 py-3.5 rounded-xl border-2 border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition-colors"
+                >
+                  重新考虑
+                </button>
+                <button 
+                  onClick={onConfirm}
+                  className="flex-1 py-3.5 rounded-xl btn-gradient text-white font-medium shadow-lg shadow-emerald-500/30 hover:shadow-xl transition-all"
+                >
+                  确认选择
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // 扫描动画
+    const ScanningView = () => (
+      <div className="h-full flex flex-col items-center justify-center">
+        <div className="relative mb-8">
+          <div className="w-40 h-40 rounded-full border-4 border-slate-100 border-t-emerald-400 animate-spin-slow" />
+          <div className="absolute inset-4 rounded-full border-4 border-slate-100 border-b-blue-400 animate-spin-slow" style={{ animationDirection: 'reverse', animationDuration: '2s' }} />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-5xl">🔍</span>
+          </div>
+        </div>
+        <h3 className="text-2xl font-bold text-slate-800 mb-2 animate-pulse-soft">正在进行法律风险扫描...</h3>
+        <p className="text-slate-500">分析法律责任、税收影响、融资能力等多个维度</p>
+      </div>
+    );
+
+    // 结果展示
+    const ResultView = ({ result, scenario, entity, onRetry, onComplete }) => {
+      if (!result) return null;
+      const entityInfo = entityOptions.find(e => e.id === entity);
+      
+      const getResultColor = () => {
+        switch(result.type) {
+          case 'optimal': return 'from-emerald-400 to-teal-500';
+          case 'suboptimal': return 'from-amber-400 to-orange-500';
+          default: return 'from-rose-400 to-red-500';
+        }
+      };
+
+      return (
+        <div className="h-full flex items-center justify-center p-6">
+          <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden animate-scale-in">
+            {/* 头部 */}
+            <div className={`p-10 text-center bg-gradient-to-br ${getResultColor()}`}>
+              <div className="text-7xl mb-4 animate-float">{result.emoji}</div>
+              <h2 className="text-3xl font-bold text-white mb-2">结局达成</h2>
+              <p className="text-4xl font-bold text-white mb-2">{result.title}</p>
+              <p className="text-white/80">{scenario?.name} × {entityInfo?.name}</p>
+            </div>
+
+            {/* 内容 */}
+            <div className="p-8">
+              {/* 属性变动 */}
+              <div className="mb-8">
+                <h4 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">属性变动</h4>
+                <div className="space-y-4">
+                  {result.attributeChange.map((attr, index) => (
+                    <div key={index} className="flex items-center gap-4 animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+                      <span className="w-24 text-sm font-medium text-slate-600">{attr.label}</span>
+                      <div className="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full rounded-full transition-all duration-1000 ${
+                            attr.color === 'green' ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-rose-400 to-red-500'
+                          }`}
+                          style={{ width: `${Math.max(10, 50 + attr.value * 0.25)}%`, transitionDelay: `${index * 0.2}s` }}
+                        />
+                      </div>
+                      <span className={`text-sm font-bold ${attr.color === 'green' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                        {attr.value > 0 ? '+' : ''}{attr.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 法律分析 */}
+              <div className={`p-6 rounded-2xl ${
+                result.type === 'optimal' ? 'bg-emerald-50 border border-emerald-100' :
+                result.type === 'suboptimal' ? 'bg-amber-50 border border-amber-100' :
+                'bg-rose-50 border border-rose-100'
+              }`}>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xl">⚖️</span>
+                  <span className={`font-bold ${
+                    result.type === 'optimal' ? 'text-emerald-800' :
+                    result.type === 'suboptimal' ? 'text-amber-800' :
+                    'text-rose-800'
+                  }`}>法律分析</span>
+                </div>
+                <p className={`text-sm leading-relaxed ${
+                  result.type === 'optimal' ? 'text-emerald-700' :
+                  result.type === 'suboptimal' ? 'text-amber-700' :
+                  'text-rose-700'
+                }`}>
+                  {result.explanation}
+                </p>
+              </div>
+
+              {/* 按钮 */}
+              <div className="flex gap-4 mt-8">
+                <button 
+                  onClick={onRetry}
+                  className="flex-1 py-4 rounded-xl border-2 border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                >
+                  重新选择
+                </button>
+                <button 
+                  onClick={onComplete}
+                  className="flex-1 py-4 rounded-xl btn-gradient text-white font-semibold shadow-lg shadow-emerald-500/30 hover:shadow-xl transition-all"
+                >
+                  完成本关
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // 步骤1：企业设立模块（全屏沉浸版）
+    const Step1_EntitySelection = ({ onComplete }) => {
+      const [view, setView] = useState('scenario'); // scenario, decision, scanning, result
+      const [selectedScenario, setSelectedScenario] = useState(null);
+      const [selectedEntity, setSelectedEntity] = useState(null);
+      const [showKnowledge, setShowKnowledge] = useState(false);
+      const [knowledgeEntity, setKnowledgeEntity] = useState(null);
+      const [showConfirm, setShowConfirm] = useState(false);
+      const [result, setResult] = useState(null);
+
+      const handleScenarioSelect = (scenario) => {
+        setSelectedScenario(scenario);
+        setView('decision');
+      };
+
+      const handleEntityClick = (entityId) => {
+        setSelectedEntity(entityId);
+        setShowConfirm(true);
+      };
+
+      const handleConfirm = () => {
+        setShowConfirm(false);
+        setView('scanning');
+        setTimeout(() => {
+          const feedback = feedbackMap[selectedScenario.id][selectedEntity];
+          setResult(feedback);
+          setView('result');
+        }, 2000);
+      };
+
+      const handleShowKnowledge = (entity) => {
+        setKnowledgeEntity(entity);
+        setShowKnowledge(true);
+      };
+
+      // 场景选择视图
+      if (view === 'scenario') {
+        return (
+          <div className="h-full flex flex-col items-center justify-center p-8 animate-fade-in-up">
+            <div className="text-center mb-12">
+              <span className="inline-block px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium mb-4">
+                步骤 1 / 3
+              </span>
+              <h2 className="text-4xl font-bold text-slate-800 mb-4">选择你的创业场景</h2>
+              <p className="text-lg text-slate-500">每个项目都有独特的法律需求，选择最适合你的创业之路</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
+              {scenarios.map((scenario, index) => (
+                <div
+                  key={scenario.id}
+                  onClick={() => handleScenarioSelect(scenario)}
+                  className="group relative bg-white rounded-3xl shadow-soft shadow-soft-hover border border-slate-100 overflow-hidden cursor-pointer card-hover animate-fade-in-up"
+                  style={{ animationDelay: `${0.1 + index * 0.1}s` }}
+                >
+                  <div className={`h-40 bg-gradient-to-br ${scenario.bgGradient} flex items-center justify-center relative overflow-hidden`}>
+                    <div className="absolute inset-0 bg-black/10"></div>
+                    <span className="text-7xl relative z-10 group-hover:scale-110 transition-transform duration-500">{scenario.icon}</span>
+                  </div>
+                  <div className="p-8">
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {scenario.tags.map((tag, i) => (
+                        <span key={i} className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <h3 className="text-2xl font-bold text-slate-800 mb-3">{scenario.name}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed mb-4">{scenario.description}</p>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-slate-400">{scenario.teamSize}</span>
+                      <span className="flex items-center text-emerald-600 font-medium group-hover:translate-x-1 transition-transform">
+                        选择此场景
+                        <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      // 决策视图
+      if (view === 'decision' && selectedScenario) {
+        return (
+          <div className="h-full flex flex-col p-8 animate-slide-in-right">
+            {/* 返回按钮 */}
+            <button 
+              onClick={() => setView('scenario')}
+              className="flex items-center gap-2 text-slate-500 hover:text-slate-800 mb-6 w-fit transition-colors"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              返回场景选择
+            </button>
+
+            <div className="flex-1 flex gap-8 max-w-7xl mx-auto w-full">
+              {/* 左侧：场景信息 */}
+              <div className="w-1/3">
+                <div className="sticky top-24 bg-white rounded-3xl shadow-soft border border-slate-100 p-8">
+                  <div className={`h-32 rounded-2xl bg-gradient-to-br ${selectedScenario.bgGradient} flex items-center justify-center mb-6`}>
+                    <span className="text-6xl">{selectedScenario.icon}</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-2">{selectedScenario.name}</h3>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {selectedScenario.tags.map((tag, i) => (
+                      <span key={i} className="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-full">{tag}</span>
+                    ))}
+                  </div>
+                  <p className="text-sm text-slate-500 leading-relaxed mb-6">{selectedScenario.description}</p>
+                  
+                  <div className="space-y-3 pt-6 border-t border-slate-100">
+                    <div className="flex items-center gap-3 text-sm">
+                      <span className="text-slate-400">团队</span>
+                      <span className="font-medium text-slate-700">{selectedScenario.teamSize}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <span className="text-slate-400">投资</span>
+                      <span className="font-medium text-slate-700">{selectedScenario.investment}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 右侧：选择市场主体 */}
+              <div className="flex-1">
+                <div className="mb-6">
+                  <h3 className="text-2xl font-bold text-slate-800 mb-2">选择市场主体类型</h3>
+                  <p className="text-slate-500">悬停查看知识锦囊，点击进行确认</p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4">
+                  {entityOptions.map((entity, index) => (
+                    <div 
+                      key={entity.id} 
+                      className="relative"
+                      onMouseEnter={() => handleShowKnowledge(entity)}
+                      onMouseLeave={() => setShowKnowledge(false)}
+                    >
+                      <button
+                        onClick={() => handleEntityClick(entity.id)}
+                        className="w-full bg-white rounded-2xl shadow-soft shadow-soft-hover border border-slate-100 p-6 flex items-center gap-5 card-hover text-left group"
+                      >
+                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-slate-100 to-slate-50 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                          {entity.icon}
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="text-lg font-bold text-slate-800 mb-1">{entity.name}</h4>
+                          <p className="text-sm text-slate-500">{entity.description}</p>
+                        </div>
+                        <div className="flex items-center text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="text-sm font-medium mr-2">选择</span>
+                          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </div>
+                      </button>
+
+                      <KnowledgePopover 
+                        entity={knowledgeEntity === entity ? entity : null}
+                        isVisible={showKnowledge && knowledgeEntity === entity}
+                        onClose={() => setShowKnowledge(false)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {showConfirm && (
+              <ConfirmModal
+                scenario={selectedScenario}
+                entity={selectedEntity}
+                onConfirm={handleConfirm}
+                onCancel={() => {
+                  setShowConfirm(false);
+                  setSelectedEntity(null);
+                }}
+              />
+            )}
+          </div>
+        );
+      }
+
+      // 扫描视图
+      if (view === 'scanning') {
+        return <ScanningView />;
+      }
+
+      // 结果视图
+      if (view === 'result') {
+        return (
+          <ResultView
+            result={result}
+            scenario={selectedScenario}
+            entity={selectedEntity}
+            onRetry={() => setView('decision')}
+            onComplete={() => onComplete({ scenario: selectedScenario?.id, entity: selectedEntity, result: result?.type })}
+          />
+        );
+      }
+
+      return null;
+    };
+
+    // 步骤2：章程审阅（完整版）
+    const Step2_CharterReview = ({ onComplete }) => {
+      const [selectedClause, setSelectedClause] = useState(null);
+      const [reviewedClauses, setReviewedClauses] = useState([]);
+
+      const charterClauses = [
+        {
+          id: 'clause1',
+          title: '条款一：组织机构与法定代表人',
+          content: '公司设执行董事一名，为公司的法定代表人。重大经营决策须由股东会表决通过，每1元出资额有1票表决权。',
+          risk: {
+            scenario: '你的朋友想代表公司去签一份500万的合同，但他只是个小股东，并不是章程规定的法定代表人。',
+            consequence: '只有法定代表人才能在法律上代表公司对外签署合同。如果随意指派人员签字，合同可能被认定为无效或效力待定，公司将无法正常开展业务。',
+            level: 'high',
+          },
+        },
+        {
+          id: 'clause2',
+          title: '条款二：财产独立与财务制度',
+          content: '公司必须建立独立的财务会计体系。公司财产与股东个人财产必须严格分离，严禁股东挪用或将公司资金存入个人账户。',
+          risk: {
+            scenario: '为了图方便，你决定直接用自己的个人微信二维码收取客户的货款，并用来支付家里的水电费。',
+            consequence: '这种行为构成了人格混同。如果你无法证明公司财产独立于你的个人财产，一旦公司欠债破产，法律将取消你的股东有限责任。这意味着你必须用个人的房产、存款来偿还公司的债务。',
+            level: 'critical',
+          },
+        },
+        {
+          id: 'clause3',
+          title: '条款三：争议解决与退出机制',
+          content: '股东会决议无法达成时，按出资比例少数服从多数。若出现僵局，股东可以协商转让股权或向法院申请强制解散。',
+          risk: {
+            scenario: '你和搭档各占50%股份。现在关于公司要不要搬迁，你们意见完全相反，谁也说服不了谁，公司运营陷入瘫痪。',
+            consequence: '如果章程没有提前规定这种情况下的表决程序，公司就会因为无法做出决策而面临经营性停摆。这可能导致公司被债权人起诉，甚至触发司法程序强制解散。',
+            level: 'medium',
+          },
+        },
+      ];
+
+      const handleClauseClick = (clause) => {
+        setSelectedClause(clause);
+        if (!reviewedClauses.includes(clause.id)) {
+          const newReviewed = [...reviewedClauses, clause.id];
+          setReviewedClauses(newReviewed);
+          if (newReviewed.length === charterClauses.length) {
+            onComplete({ reviewedClauses: newReviewed, score: 100 });
+          }
+        }
+      };
+
+      const getRiskColor = (level) => {
+        switch(level) {
+          case 'critical': return 'bg-rose-500';
+          case 'high': return 'bg-orange-500';
+          case 'medium': return 'bg-amber-500';
+          default: return 'bg-blue-500';
+        }
+      };
+
+      const getRiskText = (level) => {
+        switch(level) {
+          case 'critical': return '严重风险';
+          case 'high': return '高风险';
+          case 'medium': return '中等风险';
+          default: return '低风险';
+        }
+      };
+
+      return (
+        <div className="h-full flex flex-col p-8 animate-fade-in-up">
+          {/* 顶部标题 */}
+          <div className="text-center mb-8">
+            <span className="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-medium mb-4">
+              步骤 2 / 3
+            </span>
+            <h2 className="text-4xl font-bold text-slate-800 mb-2">公司章程审阅</h2>
+            <p className="text-slate-500">点击条款查看缺失该条款可能带来的法律风险</p>
+            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-soft">
+              <span className="text-sm text-slate-600">已查看</span>
+              <span className="text-lg font-bold text-blue-600">{reviewedClauses.length}</span>
+              <span className="text-sm text-slate-400">/ {charterClauses.length} 条</span>
+            </div>
+          </div>
+
+          {/* 主内容区 - 无右侧黑框，全屏布局 */}
+          <div className="flex-1 max-w-6xl mx-auto w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full">
+              {/* 左侧：条款列表 */}
+              <div className="space-y-4">
+                {charterClauses.map((clause, index) => {
+                  const isReviewed = reviewedClauses.includes(clause.id);
+                  const isSelected = selectedClause?.id === clause.id;
+
+                  return (
+                    <div
+                      key={clause.id}
+                      onClick={() => handleClauseClick(clause)}
+                      className={`p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 card-hover ${
+                        isSelected
+                          ? 'border-blue-500 bg-blue-50/50 shadow-lg shadow-blue-500/10'
+                          : isReviewed
+                          ? 'border-emerald-400 bg-emerald-50/30'
+                          : 'border-slate-200 bg-white hover:border-blue-300 shadow-soft'
+                      }`}
+                      style={{ animationDelay: `${index * 0.1}s` }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                          isSelected
+                            ? 'bg-blue-500 text-white'
+                            : isReviewed
+                            ? 'bg-emerald-500 text-white'
+                            : 'bg-slate-100 text-slate-500'
+                        }`}>
+                          {isReviewed ? (
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                            </svg>
+                          ) : (
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-bold text-slate-800 mb-2">{clause.title}</h3>
+                          <p className="text-sm text-slate-600 leading-relaxed">{clause.content}</p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* 右侧：风险详情（清新风格，非黑框） */}
+              <div className="bg-white rounded-3xl shadow-soft border border-slate-100 p-8 flex flex-col">
+                {selectedClause ? (
+                  <div className="animate-fade-in">
+                    {/* 风险等级标签 */}
+                    <div className="mb-6">
+                      <span className={`inline-block px-4 py-2 rounded-full text-sm font-bold text-white ${getRiskColor(selectedClause.risk.level)}`}>
+                        {getRiskText(selectedClause.risk.level)}
+                      </span>
+                    </div>
+
+                    {/* 风险场景 */}
+                    <div className="bg-amber-50 rounded-2xl p-6 mb-6 border border-amber-100">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-xl">⚠️</span>
+                        <span className="font-bold text-amber-800">风险场景</span>
+                      </div>
+                      <p className="text-slate-700 leading-relaxed">{selectedClause.risk.scenario}</p>
+                    </div>
+
+                    {/* 法律后果 */}
+                    <div className="bg-rose-50 rounded-2xl p-6 border border-rose-100 flex-1">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-xl">🚨</span>
+                        <span className="font-bold text-rose-800">法律后果</span>
+                      </div>
+                      <p className="text-slate-700 leading-relaxed">{selectedClause.risk.consequence}</p>
+                    </div>
+
+                    {/* 完成提示 */}
+                    {reviewedClauses.length === charterClauses.length && (
+                      <div className="mt-6 p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
+                        <p className="text-emerald-700 font-medium">✓ 已完成所有条款审阅</p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex-1 flex flex-col items-center justify-center text-center text-slate-400">
+                    <div className="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mb-4">
+                      <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </div>
+                    <p className="text-lg font-medium mb-2">点击左侧条款</p>
+                    <p className="text-sm">查看法律风险扫描结果</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // 步骤3：信用查询（完整版）
+    const Step3_CreditCheck = ({ onComplete, onViewSummary }) => {
+      const [companies, setCompanies] = useState([]);
+      const [selectedCompany, setSelectedCompany] = useState(null);
+      const [showResult, setShowResult] = useState(false);
+      const [result, setResult] = useState(null);
+      const [decision, setDecision] = useState(null);
+      const [isScanning, setIsScanning] = useState(false);
+      const [hasMadeDecision, setHasMadeDecision] = useState(false);
+
+      // 企业数据池
+      const companyData = [
+        {
+          id: 'A',
+          type: 'highRisk',
+          indicators: {
+            registeredCapital: '5000万',
+            paidInCapital: '10万',
+            status: '正常',
+            penalty: null,
+            changes: null,
+            annualReports: '连续3年正常'
+          },
+          feedback: {
+            sign: {
+              title: '风险预警',
+              type: 'wrong',
+              emoji: '⚠️',
+              content: '该公司属于"高认缴、低实缴"。半年后对方违约，由于公司账面无资产，且股东出资期限未到，你面临无法执行回款的巨大风险。'
+            },
+            abandon: {
+              title: '明智之选',
+              type: 'optimal',
+              emoji: '🛡️',
+              content: '你识别出了"纸面富贵"的风险。虽然错过了大合同，但保护了公司的资金安全。'
+            }
+          }
+        },
+        {
+          id: 'B',
+          type: 'penalty',
+          indicators: {
+            registeredCapital: '2000万',
+            paidInCapital: '2000万',
+            status: '正常',
+            penalty: '因虚假宣传被罚20万',
+            changes: null,
+            annualReports: '连续2年正常'
+          },
+          feedback: {
+            sign: {
+              title: '信用风险',
+              type: 'wrong',
+              emoji: '📉',
+              content: '对方生产力虽强，但因其有行政处罚记录，导致你方公司在申请政府质量奖项时，因"关联供应商合规性"审查不通过被刷。'
+            },
+            abandon: {
+              title: '合规优先',
+              type: 'optimal',
+              emoji: '✓',
+              content: '你坚持了高标准的供应链合规要求，规避了潜在的信用连锁反应。'
+            }
+          }
+        },
+        {
+          id: 'C',
+          type: 'unstable',
+          indicators: {
+            registeredCapital: '500万',
+            paidInCapital: '500万',
+            status: '正常',
+            penalty: null,
+            changes: '近一年变更4次法定代表人和地址',
+            annualReports: '连续2年正常'
+          },
+          feedback: {
+            sign: {
+              title: '稳定性风险',
+              type: 'wrong',
+              emoji: '🌪️',
+              content: '签约后一个月，该公司陷入内部股权纠纷，公章被抢。你的项目因对方内部"治理僵局"而陷入停滞，售后无门。'
+            },
+            abandon: {
+              title: '洞察力强',
+              type: 'optimal',
+              emoji: '🔍',
+              content: '频繁的工商变更往往意味着内部动荡。你避开了可能导致合同无法履行的"治理漩涡"。'
+            }
+          }
+        },
+        {
+          id: 'D',
+          type: 'good',
+          indicators: {
+            registeredCapital: '1000万',
+            paidInCapital: '1000万',
+            status: '正常',
+            penalty: null,
+            changes: null,
+            annualReports: '连续3年年报正常，无违法记录'
+          },
+          feedback: {
+            sign: {
+              title: '合作成功',
+              type: 'optimal',
+              emoji: '🤝',
+              content: '对方信用优良，履约能力极强。你们建立了长期稳定的战略合作关系，项目利润超出预期。'
+            },
+            abandon: {
+              title: '过于保守',
+              type: 'suboptimal',
+              emoji: '😔',
+              content: '这是一个完美的合作伙伴。由于你的过度谨慎，公司失去了一个低风险、高收益的扩张机会。'
+            }
+          }
+        }
+      ];
+
+      // 随机生成企业名称
+      const generateCompanyName = () => {
+        const prefixes = ['华', '鑫', '盛', '远', '恒', '瑞', '达', '创', '博', '兴'];
+        const middles = ['泰', '昌', '隆', '盛', '达', '通', '兴', '业', '源', '汇'];
+        const suffixes = ['贸易有限公司', '科技有限公司', '实业有限公司', '商贸有限公司', '供应链有限公司'];
+        const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+        const middle = middles[Math.floor(Math.random() * middles.length)];
+        const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+        return `${prefix}${middle}${suffix}`;
+      };
+
+      // 初始化随机排列 - 只在组件挂载时执行一次
+      useEffect(() => {
+        const shuffled = [...companyData].sort(() => Math.random() - 0.5);
+        const withNames = shuffled.map(c => ({ ...c, name: generateCompanyName() }));
+        setCompanies(withNames);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, []);
+
+      const handleCompanyClick = (company) => {
+        setSelectedCompany(company);
+      };
+
+      const handleDecision = (decisionType) => {
+        setDecision(decisionType);
+        setIsScanning(true);
+        setHasMadeDecision(true);
+        setTimeout(() => {
+          setIsScanning(false);
+          setResult(selectedCompany.feedback[decisionType]);
+          setShowResult(true);
+          if (decisionType === 'sign' && selectedCompany.type === 'good') {
+            onComplete({ decision: decisionType, company: selectedCompany.type, score: 100 });
+          } else if (decisionType === 'abandon' && selectedCompany.type !== 'good') {
+            onComplete({ decision: decisionType, company: selectedCompany.type, score: 100 });
+          } else if (decisionType === 'abandon' && selectedCompany.type === 'good') {
+            onComplete({ decision: decisionType, company: selectedCompany.type, score: 50 });
+          } else {
+            onComplete({ decision: decisionType, company: selectedCompany.type, score: 0 });
+          }
+        }, 1500);
+      };
+
+      const closeDetail = () => {
+        setSelectedCompany(null);
+      };
+
+      const closeResult = () => {
+        setShowResult(false);
+        setResult(null);
+        setDecision(null);
+        setSelectedCompany(null); // 同时关闭企业详情弹窗，返回主页面
+      };
+
+      return (
+        <div className="h-full flex flex-col p-8 animate-fade-in-up">
+          {/* 顶部标题 */}
+          <div className="text-center mb-8">
+            <span className="inline-block px-4 py-2 rounded-full bg-violet-100 text-violet-700 text-sm font-medium mb-4">
+              步骤 3 / 3
+            </span>
+            <h2 className="text-4xl font-bold text-slate-800 mb-2">企业信用查询</h2>
+            <p className="text-slate-500">你是一位采购经理，请点击每个公司的公示信息页面，选择你信任的交易对象。</p>
+          </div>
+
+          {/* 企业卡片网格 */}
+          <div className="flex-1 max-w-6xl mx-auto w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {companies.map((company, index) => (
+                <div
+                  key={company.id}
+                  onClick={() => handleCompanyClick(company)}
+                  className="bg-white rounded-2xl shadow-soft shadow-soft-hover border border-slate-100 p-6 cursor-pointer card-hover animate-fade-in-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg">
+                      {company.name.charAt(0)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-bold text-slate-800 text-sm truncate">{company.name}</h3>
+                      <span className="text-xs text-slate-400">点击查看详情</span>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">注册资本</span>
+                      <span className="font-medium text-slate-700">{company.indicators.registeredCapital}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">实缴资本</span>
+                      <span className={`font-medium ${
+                        company.type === 'highRisk' ? 'text-rose-600 font-bold' : 'text-slate-700'
+                      }`}>
+                        {company.indicators.paidInCapital}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">经营状态</span>
+                      <span className="font-medium text-emerald-600">{company.indicators.status}</span>
+                    </div>
+                  </div>
+
+                  {company.indicators.penalty && (
+                    <div className="mt-4 p-2 bg-rose-50 rounded-lg border border-rose-100">
+                      <p className="text-xs text-rose-600 font-medium">⚠️ 有行政处罚记录</p>
+                    </div>
+                  )}
+                  
+                  {company.indicators.changes && (
+                    <div className="mt-4 p-2 bg-amber-50 rounded-lg border border-amber-100">
+                      <p className="text-xs text-amber-700 font-medium">📋 近期有多项变更</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 企业详情弹窗 */}
+          {selectedCompany && !showResult && (
+            <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
+              <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto animate-scale-in">
+                {/* 头部 - 蓝白基调 */}
+                <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center text-2xl font-bold">
+                        {selectedCompany.name.charAt(0)}
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold">{selectedCompany.name}</h3>
+                        <p className="text-blue-200 text-sm">统一社会信用代码：91{Math.random().toString().slice(2, 18)}</p>
+                      </div>
+                    </div>
+                    <button onClick={closeDetail} className="text-white/80 hover:text-white">
+                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 公示信息表格 */}
+                <div className="p-6">
+                  <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <svg className="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    工商登记信息
+                  </h4>
+                  
+                  <div className="bg-slate-50 rounded-xl overflow-hidden">
+                    <table className="w-full text-sm">
+                      <tbody>
+                        <tr className="border-b border-slate-200">
+                          <td className="py-3 px-4 text-slate-500 w-1/3">注册资本</td>
+                          <td className="py-3 px-4 font-medium text-slate-800">{selectedCompany.indicators.registeredCapital}</td>
+                        </tr>
+                        <tr className="border-b border-slate-200 bg-white">
+                          <td className="py-3 px-4 text-slate-500">实缴资本</td>
+                          <td className={`py-3 px-4 font-bold ${
+                            selectedCompany.type === 'highRisk' ? 'text-rose-600' : 'text-slate-800'
+                          }`}>
+                            {selectedCompany.indicators.paidInCapital}
+                            {selectedCompany.type === 'highRisk' && (
+                              <span className="ml-2 text-xs bg-rose-100 text-rose-700 px-2 py-1 rounded-full">认缴比例极低</span>
+                            )}
+                          </td>
+                        </tr>
+                        <tr className="border-b border-slate-200">
+                          <td className="py-3 px-4 text-slate-500">经营状态</td>
+                          <td className="py-3 px-4 font-medium text-emerald-600">{selectedCompany.indicators.status}</td>
+                        </tr>
+                        {selectedCompany.indicators.penalty && (
+                          <tr className="border-b border-slate-200 bg-rose-50">
+                            <td className="py-3 px-4 text-rose-600 font-medium">行政处罚</td>
+                            <td className="py-3 px-4 font-bold text-rose-700">{selectedCompany.indicators.penalty}</td>
+                          </tr>
+                        )}
+                        {selectedCompany.indicators.changes && (
+                          <tr className="border-b border-slate-200 bg-amber-50">
+                            <td className="py-3 px-4 text-amber-700 font-medium">变更记录</td>
+                            <td className="py-3 px-4 font-bold text-amber-800">{selectedCompany.indicators.changes}</td>
+                          </tr>
+                        )}
+                        <tr className="bg-white">
+                          <td className="py-3 px-4 text-slate-500">年报情况</td>
+                          <td className="py-3 px-4 font-medium text-slate-800">{selectedCompany.indicators.annualReports}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* 决策按钮 */}
+                  <div className="mt-8 flex gap-4">
+                    <button
+                      onClick={() => handleDecision('abandon')}
+                      className="flex-1 py-4 rounded-xl border-2 border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                    >
+                      放弃合作
+                    </button>
+                    <button
+                      onClick={() => handleDecision('sign')}
+                      className="flex-1 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-semibold shadow-lg shadow-blue-500/30 hover:shadow-xl transition-all"
+                    >
+                      拟定签约
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 扫描动画 */}
+          {isScanning && (
+            <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
+              <div className="text-center">
+                <div className="relative w-32 h-32 mx-auto mb-6">
+                  <div className="absolute inset-0 border-4 border-blue-200 rounded-full"></div>
+                  <div className="absolute inset-0 border-4 border-t-blue-600 rounded-full animate-spin-slow"></div>
+                  <div className="absolute inset-4 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center">
+                    <svg className="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                  </div>
+                </div>
+                <p className="text-white text-xl font-medium animate-pulse-soft">风险透视镜扫描中...</p>
+                <p className="text-white/60 text-sm mt-2">分析企业信用状况与潜在法律风险</p>
+              </div>
+            </div>
+          )}
+
+          {/* 结果弹窗 */}
+          {showResult && result && (
+            <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
+              <div className={`bg-white rounded-3xl shadow-2xl max-w-lg w-full mx-4 animate-scale-in overflow-hidden`}>
+                <div className={`p-8 text-center ${
+                  result.type === 'optimal' ? 'bg-gradient-to-br from-emerald-400 to-teal-500' :
+                  result.type === 'suboptimal' ? 'bg-gradient-to-br from-amber-400 to-orange-500' :
+                  'bg-gradient-to-br from-rose-400 to-red-500'
+                }`}>
+                  <div className="text-6xl mb-4 animate-float">{result.emoji}</div>
+                  <h3 className="text-3xl font-bold text-white mb-2">{result.title}</h3>
+                </div>
+                
+                <div className="p-8">
+                  <div className={`p-6 rounded-2xl mb-6 ${
+                    result.type === 'optimal' ? 'bg-emerald-50 border border-emerald-100' :
+                    result.type === 'suboptimal' ? 'bg-amber-50 border border-amber-100' :
+                    'bg-rose-50 border border-rose-100'
+                  }`}>
+                    <p className={`text-sm leading-relaxed ${
+                      result.type === 'optimal' ? 'text-emerald-700' :
+                      result.type === 'suboptimal' ? 'text-amber-700' :
+                      'text-rose-700'
+                    }`}>
+                      {result.content}
+                    </p>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <button
+                      onClick={closeResult}
+                      className="flex-1 py-4 rounded-xl bg-slate-200 text-slate-700 font-semibold hover:bg-slate-300 transition-colors"
+                    >
+                      继续查询其他企业
+                    </button>
+                    {hasMadeDecision && (
+                      <button
+                        onClick={onViewSummary}
+                        className="flex-1 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold hover:shadow-lg transition-all"
+                      >
+                        查看复盘报告
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    // ==================== 主应用 ====================
+    const App = () => {
+      const [view, setView] = useState('home'); // home, step1, step2, step3
+      const [completedSteps, setCompletedSteps] = useState({ 1: false, 2: false, 3: false });
+      const [gameData, setGameData] = useState({});
+
+      const handleStepComplete = (step, data) => {
+        setGameData(prev => ({ ...prev, [`step${step}`]: data }));
+        setCompletedSteps(prev => ({ ...prev, [step]: true }));
+        
+        // Step1 和 Step2 完成后返回主页，Step3 由用户手动选择是否查看复盘报告
+        if (step === 1 || step === 2) {
+          setView('home');
+        }
+      };
+
+      // 使用 useMemo 缓存计算结果，避免重复计算导致频闪
+      const currentStep = React.useMemo(() => {
+        if (view === 'step1') return 1;
+        if (view === 'step2') return 2;
+        if (view === 'step3') return 3;
+        return 0;
+      }, [view]);
+
+      const progress = React.useMemo(() => {
+        const completed = Object.values(completedSteps).filter(Boolean).length;
+        return (completed / 3) * 100;
+      }, [completedSteps]);
+
+      return (
+        <div className="min-h-screen bg-slate-50">
+          {/* 顶部导航 - 不在首页显示 */}
+          {view !== 'home' && (
+            <TopNav 
+              currentStep={currentStep} 
+              onHome={() => setView('home')}
+              progress={progress}
+            />
+          )}
+
+          {/* 主内容区 */}
+          <div className={view !== 'home' ? 'pt-20 h-screen' : ''}>
+            {view === 'home' && (
+              <HomePage 
+                onStart={() => setView('step1')}
+                onStepSelect={(step) => setView(`step${step}`)}
+              />
+            )}
+            
+            {view === 'step1' && (
+              <div className="h-full">
+                <Step1_EntitySelection 
+                  onComplete={(data) => handleStepComplete(1, data)}
+                />
+              </div>
+            )}
+            
+            {view === 'step2' && (
+              <div className="h-full">
+                <Step2_CharterReview 
+                  onComplete={(data) => handleStepComplete(2, data)}
+                />
+              </div>
+            )}
+            
+            {view === 'step3' && (
+              <div className="h-full">
+                <Step3_CreditCheck 
+                  onComplete={(data) => handleStepComplete(3, data)}
+                  onViewSummary={() => setView('summary')}
+                />
+              </div>
+            )}
+            
+            {view === 'summary' && (
+              <div className="h-full">
+                <SummaryReport 
+                  gameData={gameData}
+                  onRestart={() => {
+                    setView('home');
+                    setCompletedSteps({ 1: false, 2: false, 3: false });
+                    setGameData({});
+                  }}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    };
+
+    // 复盘总结报告页面
+    const SummaryReport = ({ gameData, onRestart }) => {
+      // 计算法商指数
+      const calculateScore = () => {
+        let score = 0;
+        // 环节一：主体抉择 (30分)
+        if (gameData.step1?.entity === 'llc') score += 30;
+        else if (gameData.step1?.entity === 'partnership') score += 25;
+        else score += 15;
+        
+        // 环节二：治理逻辑 (30分)
+        if (gameData.step2?.reviewedClauses?.length === 3) score += 30;
+        else if (gameData.step2?.reviewedClauses?.length > 0) score += 20;
+        else score += 0;
+        
+        // 环节三：信用洞察 (40分)
+        if (gameData.step3?.company === 'good') score += 40;
+        else if (gameData.step3?.company === 'penalty') score += 20;
+        else if (gameData.step3?.company === 'unstable') score += 15;
+        else score += 10;
+        
+        return score;
+      };
+
+      const score = calculateScore();
+      
+      // 获取环节一评价
+      const getStep1Evaluation = () => {
+        const entity = gameData.step1?.entity;
+        if (entity === 'llc') {
+          return {
+            title: '风险隔离高手',
+            badge: '🛡️',
+            color: 'emerald',
+            content: '你明智地利用了"法人独立地位"。法律规定，有限责任公司的股东以其出资额为限对公司承担责任。你成功为个人资产筑起了一道防火墙。'
+          };
+        } else if (entity === 'partnership') {
+          return {
+            title: '诚信契约者',
+            badge: '🤝',
+            color: 'blue',
+            content: '你选择了基于高度信任的合伙制。虽然需承担"无限连带责任"，但这种模式在专业服务领域（如律所、诊所）能展现极强的合伙凝聚力。'
+          };
+        } else {
+          return {
+            title: '谨慎起步者',
+            badge: '👤',
+            color: 'amber',
+            content: '你选择了简单的个体经营方式。虽然设立便捷，但需注意个人财产与企业债务的边界，建议随着业务发展考虑转型升级。'
+          };
+        }
+      };
+
+      // 获取环节三评价
+      const getStep3Evaluation = () => {
+        const company = gameData.step3?.company;
+        const decision = gameData.step3?.decision;
+        
+        if (company === 'good' && decision === 'sign') {
+          return {
+            title: '火眼金睛',
+            badge: '👁️',
+            color: 'emerald',
+            content: '满分！你洞察了"实缴资本"才是核心实力。实缴1000万且无违规记录，是你最坚实的供应链保障。你深谙"事前合规胜于事后维权"。'
+          };
+        } else if (company === 'good' && decision === 'abandon') {
+          return {
+            title: '过于保守',
+            badge: '😔',
+            color: 'amber',
+            content: '这是一个完美的合作伙伴，实缴1000万且无违规记录。由于你的过度谨慎，公司失去了一个低风险、高收益的扩张机会。'
+          };
+        } else if (company === 'highRisk') {
+          return {
+            title: '警惕陷阱',
+            badge: '⚠️',
+            color: 'rose',
+            content: '危险！你被5000万的注册资本迷惑了。实缴仅10万意味着该公司是高杠杆"空壳"。在法律追偿中，这类企业极具违约风险。'
+          };
+        } else if (company === 'unstable') {
+          return {
+            title: '防范不足',
+            badge: '🌪️',
+            color: 'orange',
+            content: '注意！"频繁变更"是企业治理不稳的预警信号。在法律实务中，这往往预示着股权纠纷或经营权动荡，可能导致合同履约中断。'
+          };
+        } else if (company === 'penalty') {
+          return {
+            title: '合规红线',
+            badge: '🚨',
+            color: 'red',
+            content: '警告！行政处罚记录说明该对象存在违法违规前科。与不守法者交易，不仅有经济损失，更可能让你的企业陷入连带的合规风险。'
+          };
+        }
+      };
+
+      const step1Eval = getStep1Evaluation();
+      const step3Eval = getStep3Evaluation();
+      
+      // 判断是否获得勋章
+      const hasMedal = gameData.step1?.entity === 'llc' && gameData.step3?.company === 'good' && gameData.step3?.decision === 'sign';
+
+      return (
+        <div className="h-full overflow-y-auto bg-slate-50">
+          <div className="max-w-4xl mx-auto px-6 py-12">
+            {/* 顶部标题和分数 */}
+            <div className="text-center mb-12 animate-fade-in-up">
+              <h1 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+                您的创业法商复盘报告
+              </h1>
+              <div className="inline-flex flex-col items-center">
+                <div className="text-7xl font-bold bg-gradient-to-r from-cyan-600 to-blue-500 bg-clip-text text-transparent mb-2">
+                  {score}
+                </div>
+                <div className="text-slate-500 font-medium">法商指数 (LQ)</div>
+              </div>
+              
+              {/* 勋章 */}
+              {hasMedal && (
+                <div className="mt-6 animate-scale-in">
+                  <div className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-amber-400 to-orange-500 rounded-full shadow-lg shadow-amber-500/30">
+                    <span className="text-3xl">🏆</span>
+                    <div className="text-left">
+                      <div className="text-white font-bold">睿智领航员</div>
+                      <div className="text-white/80 text-xs">完美决策勋章</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 三个复盘卡片 */}
+            <div className="space-y-6 mb-12">
+              {/* 环节一 */}
+              <div className="bg-white rounded-3xl shadow-soft p-8 card-hover animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                <div className="flex items-start gap-4">
+                  <div className={`w-14 h-14 rounded-2xl bg-${step1Eval.color}-100 flex items-center justify-center text-3xl flex-shrink-0`}>
+                    {step1Eval.badge}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-sm text-slate-400">环节一</span>
+                      <span className="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-full">主体抉择</span>
+                    </div>
+                    <h3 className={`text-xl font-bold text-${step1Eval.color}-600 mb-3`}>【{step1Eval.title}】</h3>
+                    <p className="text-slate-600 leading-relaxed">{step1Eval.content}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 环节二 */}
+              <div className="bg-white rounded-3xl shadow-soft p-8 card-hover animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl flex-shrink-0">
+                    📋
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-sm text-slate-400">环节二</span>
+                      <span className="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-full">治理逻辑</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-blue-600 mb-3">【内部治理专家】</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      你为公司制定了严谨的"章程"。通过明确组织架构、坚持财务独立、预设纠纷解决机制，你为公司构筑了稳固的内部逻辑体系。
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 环节三 */}
+              <div className="bg-white rounded-3xl shadow-soft p-8 card-hover animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                <div className="flex items-start gap-4">
+                  <div className={`w-14 h-14 rounded-2xl bg-${step3Eval.color}-100 flex items-center justify-center text-3xl flex-shrink-0`}>
+                    {step3Eval.badge}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-sm text-slate-400">环节三</span>
+                      <span className="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-full">信用洞察</span>
+                    </div>
+                    <h3 className={`text-xl font-bold text-${step3Eval.color}-600 mb-3`}>【{step3Eval.title}】</h3>
+                    <p className="text-slate-600 leading-relaxed">{step3Eval.content}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 创业启示录 */}
+            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-100 mb-8 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <span>💡</span>
+                创业启示录
+              </h3>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                创业不仅是激情的奔赴，更是逻辑与法律的博弈。
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <span className="text-emerald-600 font-bold">身份是基石：</span>
+                  <span className="text-slate-600">选对主体，才能有效隔离经营风险；</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="text-blue-600 font-bold">规则是保障：</span>
+                  <span className="text-slate-600">定好章程，才能确保内部长治久安；</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="text-violet-600 font-bold">信用是资产：</span>
+                  <span className="text-slate-600">看准公示信息，才能在市场中识破伪装、立于不败。</span>
+                </div>
+              </div>
+            </div>
+
+            {/* 未来寄语 */}
+            <div className="bg-white rounded-3xl shadow-soft p-8 mb-8 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+              <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span>🌟</span>
+                未来寄语
+              </h3>
+              <p className="text-slate-600 leading-relaxed">
+                希望在未来的真实经营之路中，你也能依法经营、诚信守诺。愿你胸怀壮志，亦有法治利剑护航，开创属于你的商业传奇！
+              </p>
+            </div>
+
+            {/* 重新开始按钮 */}
+            <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+              <button
+                onClick={onRestart}
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold rounded-full shadow-lg shadow-emerald-500/30 hover:shadow-xl transition-all hover:scale-105"
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                重新开始创业模拟
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
